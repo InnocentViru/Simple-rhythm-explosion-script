@@ -48,7 +48,7 @@ wait(3)
 
 local args = {
     [1] = "AoeExplosion",
-    [2] = 1
+    [2] = 48
 }
 
 game:GetService("ReplicatedStorage"):WaitForChild("rhythmevent"):FireServer(unpack(args))
