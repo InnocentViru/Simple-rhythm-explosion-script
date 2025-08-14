@@ -1,0 +1,56 @@
+local players = game:GetService("Players")
+local player = players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "TestGui"
+screenGui.Parent = playerGui
+
+local textButton = Instance.new("TextButton")
+textButton.Name = "TestTextButton"
+
+textButton.Parent = screenGui
+textButton.Size = UDim2.new(0, 200, 0, 50)
+textButton.Position = UDim2.new(0.5, -100, 0.5, -25)
+textButton.BackgroundColor3 = Color3.new(0, 0, 0)
+textButton.Draggable = true
+
+textButton.Text = "Explode!"
+textButton.TextColor3 = Color3.new(255, 255, 255)
+textButton.TextScaled = true
+textButton.Font = Enum.Font.SourceSansBold
+textButton.BorderColor3 = Color3.new(0, 0, 0)
+textButton.BorderSizePixel = 5
+textButton.MouseButton1Click:Connect(function()
+-- Get necessary services and the player
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+-- Wait for the player's character to be added
+local character = player.Character or player.CharacterAdded:Wait()
+
+-- Wait for the character's humanoid and animator to be ready
+local humanoid = character:WaitForChild("Humanoid")
+local animator = humanoid:WaitForChild("Animator")
+
+-- Create a new Animation instance
+local animation = Instance.new("Animation")
+
+-- Set the AnimationId to your animation's ID. Replace 'rbxassetid://16144816662'
+animation.AnimationId = "rbxassetid://13675136513" 
+
+-- Load the animation into an AnimationTrack
+local animationTrack = animator:LoadAnimation(animation)
+
+-- Play the animation
+animationTrack:Play()
+wait(3)
+
+local args = {
+    [1] = "AoeExplosion",
+    [2] = 1
+}
+
+game:GetService("ReplicatedStorage"):WaitForChild("rhythmevent"):FireServer(unpack(args))
+
+end)
